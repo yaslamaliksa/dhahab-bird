@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#6a3fd0">
-<title>الذهب والعصفور</title>
-<meta name="claude:search" content="لعبة أطفال عربية تجمع فيها البطلة الزهور وتطعم عصفوراً صغيراً وتحمله إلى عشه في حديقة ملونة مرسومة بفراشات وتلال. تُلعب باللمس أو بحركة اليد أمام الكاميرا، وفيها مهمات ومستويات ونجوم ومتجر لتزيين العصفور بالتيجان والفيونكات. ألوان وردية وبنفسجية وذهبية مع موسيقى هادئة ومساعد كرتوني يشجع اللاعبة. تشبه ألعاب الحيوانات الأليفة الافتراضية.">
+<title>ذهب ومغامرات العصفورة</title>
+<meta name="claude:search" content="ذهب ومغامرات العصفورة: لعبة أطفال عربية تجمع فيها البطلة الزهور وتطعم عصفوراً صغيراً وتحمله إلى عشه في حديقة ملونة مرسومة بفراشات وتلال. تُلعب باللمس أو بحركة اليد أمام الكاميرا، وفيها مهمات ومستويات ونجوم ومتجر لتزيين العصفور بالتيجان والفيونكات. ألوان وردية وبنفسجية وذهبية مع موسيقى هادئة ومساعد كرتوني يشجع اللاعبة. تشبه ألعاب الحيوانات الأليفة الافتراضية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -90,8 +90,9 @@ nav{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;padding:9px 10
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .card h2{font:400 44px/1.05 Lalezar,Cairo;margin:8px 0 4px;color:#ff7a1c;text-shadow:0 3px 0 #ffd75e,0 5px 0 #c94f00}
 .card p{margin:6px 0;color:#4a2b7a}
-.duo{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-top:-4px}
-.duo .me{width:104px;height:104px;border-width:5px;animation:bob 2.4s ease-in-out infinite}
+.art{display:block;width:calc(100% + 36px);margin:-20px -18px 0;border-radius:30px 30px 0 0;aspect-ratio:1616/1296;object-fit:cover}
+.duo{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-top:-34px;position:relative}
+.duo .me{width:92px;height:92px;border-width:5px;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .abu{width:74px;height:74px;border-radius:50%;border:4px solid var(--lilac);background:url(abu.jpg) center/cover;flex:none}
 .big{display:block;width:100%;margin-top:14px;background:linear-gradient(180deg,#ffe07a,#ffb020);color:#3a1d00;border-radius:20px;padding:12px;font:400 28px Lalezar,Cairo;box-shadow:0 6px 0 #c97a00;transition:transform .1s}
@@ -121,16 +122,17 @@ nav{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;padding:9px 10
 </style>
 <div class="ov" id="start">
  <div class="card">
+  <img class="art" src="art.jpg" alt="ذهب والعصفورة في مغامرة بين الكنوز">
   <div class="duo"><div class="me" id="meBig"></div><div class="abu" title="أبوبكر"></div></div>
   <h2>مرحباً يا الذهب!</h2>
-  <p>عصفورتك <b>زقزوقة</b> تنتظرك في الحديقة، وأبوبكر سيساعدك في المهمات.</p>
+  <p>انطلقي في مغامرة مع عصفورتك <b>زقزوقة</b>! أبوبكر سيساعدك في المهمات.</p>
   <div class="how">
    <div><b>الزهور</b>اجمعيها لتزيّني العش. الذهبية بثلاث!</div>
    <div><b>الإطعام</b>التقطي الطعام فيطير إلى منقارها.</div>
    <div><b>العُش</b>احملي زقزوقة إلى عشها فوق الشجرة.</div>
    <div><b>المتجر</b>زيّني زقزوقة بالنجوم التي تربحينها.</div>
   </div>
-  <button class="big" id="go">ابدئي اللعب</button>
+  <button class="big" id="go">انطلاق المغامرة</button>
   <label class="small" for="photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7b4dd6" stroke-width="2.4"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 8"/></svg>ضعي صورتك</label>
   <input type="file" id="photo" accept="image/*">
  </div>
@@ -169,7 +171,7 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 
 /* ---------- avatar ---------- */
 const girlSVG=`<svg viewBox="0 0 100 100"><defs><radialGradient id="gb" cx=".5" cy=".35"><stop offset="0" stop-color="#ffe6f3"/><stop offset="1" stop-color="#ffc1df"/></radialGradient></defs><rect width="100" height="100" fill="url(#gb)"/><path d="M12 74C6 30 30 9 50 9s44 21 38 65c-6-8-8-22-10-30-12 6-44 6-56 0-2 8-4 22-10 30z" fill="#3a1c10"/><path d="M12 100c4-14 18-21 38-21s34 7 38 21z" fill="#a24fd8"/><path d="M40 82l10 8 10-8" stroke="#ffc83d" stroke-width="3" fill="none"/><circle cx="50" cy="52" r="27" fill="#f3b68e"/><path d="M23 47c4-21 50-23 54 0-10-11-44-11-54 0z" fill="#3a1c10"/><ellipse cx="40" cy="55" rx="5" ry="5.5" fill="#2b1458"/><ellipse cx="60" cy="55" rx="5" ry="5.5" fill="#2b1458"/><circle cx="42" cy="53" r="1.8" fill="#fff"/><circle cx="62" cy="53" r="1.8" fill="#fff"/><circle cx="33" cy="64" r="4.5" fill="#ff8fb3" opacity=".55"/><circle cx="67" cy="64" r="4.5" fill="#ff8fb3" opacity=".55"/><path d="M42 67q8 8 16 0" stroke="#a3324e" stroke-width="3" fill="#fff" stroke-linecap="round"/><path d="M60 20l6-9 3 10 10 1-8 6 3 10-9-6-9 5 3-10-7-6z" fill="#ffc83d" stroke="#c97a00" stroke-width="1.5"/></svg>`;
-function paintMe(){for(const el of [$('meAv'),$('meBig')]){if(save.photo){el.innerHTML='';el.style.backgroundImage=`url(${save.photo})`}else{el.style.backgroundImage='';el.innerHTML=girlSVG}}}
+function paintMe(){for(const el of [$('meAv'),$('meBig')]){el.innerHTML='';el.style.backgroundImage=`url(${save.photo||'dhahab.jpg'})`}}
 paintMe();
 $('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
@@ -440,19 +442,19 @@ function accessory(c,id,t){
 }
 function birdShape(c,o){
  // o: {fl, eyes:'open'|'closed'|'happy', mouth, wear, t}
- c.fillStyle='#ff9f1c';for(const [a,l] of [[-.35,22],[0,26],[.35,22]]){c.save();c.translate(-26,6);c.rotate(Math.PI+a);c.beginPath();c.ellipse(l/2,0,l/2,6,0,0,TAU);c.fill();c.restore()}
- let g=c.createRadialGradient(-6,-12,4,0,0,36);g.addColorStop(0,'#ffe07a');g.addColorStop(1,'#ffa41c');
+ c.fillStyle='#7a4a26';for(const [a,l] of [[-.35,22],[0,26],[.35,22]]){c.save();c.translate(-26,6);c.rotate(Math.PI+a);c.beginPath();c.ellipse(l/2,0,l/2,6,0,0,TAU);c.fill();c.restore()}
+ let g=c.createRadialGradient(-6,-12,4,0,0,36);g.addColorStop(0,'#e8bd8a');g.addColorStop(1,'#a8683a');
  c.fillStyle=g;c.beginPath();c.ellipse(0,0,33,29,0,0,TAU);c.fill();
- c.fillStyle='#fff3cf';c.beginPath();c.ellipse(8,11,18,14,0,0,TAU);c.fill();
- c.save();c.translate(-6,2);c.rotate(-.25-o.fl*.75);g=c.createLinearGradient(-30,0,8,0);g.addColorStop(0,'#ff8a00');g.addColorStop(1,'#ffb43c');c.fillStyle=g;c.beginPath();c.ellipse(-10,0,22,12,0,0,TAU);c.fill();
- c.strokeStyle='#e07000';c.lineWidth=1.5;for(const k of [-16,-8]){c.beginPath();c.moveTo(k,-6);c.quadraticCurveTo(k-4,0,k,6);c.stroke()}c.restore();
- c.fillStyle='#ff5fa2';c.beginPath();c.moveTo(-2,-26);c.quadraticCurveTo(0,-42,9,-31);c.quadraticCurveTo(13,-45,19,-27);c.fill();
+ c.fillStyle='#fbead0';c.beginPath();c.ellipse(8,11,18,14,0,0,TAU);c.fill();c.fillStyle='#c98f5c';for(const [a,b] of [[2,8],[10,14],[16,6],[6,17]]){c.beginPath();c.ellipse(a,b,2,1.4,0,0,TAU);c.fill()}
+ c.save();c.translate(-6,2);c.rotate(-.25-o.fl*.75);g=c.createLinearGradient(-30,0,8,0);g.addColorStop(0,'#6b3d1e');g.addColorStop(1,'#a8683a');c.fillStyle=g;c.beginPath();c.ellipse(-10,0,22,12,0,0,TAU);c.fill();
+ c.strokeStyle='#f1d3a8';c.lineWidth=1.8;for(const k of [-16,-8]){c.beginPath();c.moveTo(k,-6);c.quadraticCurveTo(k-4,0,k,6);c.stroke()}c.restore();
+ c.fillStyle='#7a4a26';c.beginPath();c.ellipse(-2,-18,22,11,-.35,Math.PI,TAU);c.fill();c.fillStyle='#8a5530';c.beginPath();c.moveTo(-2,-26);c.quadraticCurveTo(0,-38,9,-30);c.quadraticCurveTo(13,-40,19,-27);c.fill();
  if(o.eyes==='closed'){c.strokeStyle='#2b1458';c.lineWidth=3;c.lineCap='round';c.beginPath();c.arc(15,-9,5,.15,Math.PI-.15);c.stroke()}
  else if(o.eyes==='happy'){c.strokeStyle='#2b1458';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.arc(15,-6,5.5,Math.PI+.2,TAU-.2);c.stroke()}
  else{c.fillStyle='#2b1458';c.beginPath();c.ellipse(15,-9,6.5,7.5,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(17.5,-12,2.6,0,TAU);c.fill();c.beginPath();c.arc(13,-6,1.2,0,TAU);c.fill()}
  c.fillStyle='rgba(255,95,162,.5)';c.beginPath();c.ellipse(11,5,6,4,0,0,TAU);c.fill();
- c.fillStyle='#ff7a00';c.beginPath();c.moveTo(29,-7);c.quadraticCurveTo(44,-4-o.mouth*4,44,-2-o.mouth*4);c.lineTo(29,0);c.fill();
- if(o.mouth>0){c.fillStyle='#e05a00';c.beginPath();c.moveTo(29,0);c.lineTo(41,3+o.mouth*5);c.lineTo(29,3);c.fill()}
+ c.fillStyle='#e0902a';c.beginPath();c.moveTo(29,-7);c.quadraticCurveTo(44,-4-o.mouth*4,44,-2-o.mouth*4);c.lineTo(29,0);c.fill();
+ if(o.mouth>0){c.fillStyle='#b8651a';c.beginPath();c.moveTo(29,0);c.lineTo(41,3+o.mouth*5);c.lineTo(29,3);c.fill()}
  if(o.wear)accessory(c,o.wear,o.t);
 }
 function drawBird(t){
@@ -463,7 +465,7 @@ function drawBird(t){
  let by=-34-(bird.hop>0?Math.sin(bird.hop*Math.PI)*20:0)+(reduce?0:Math.sin(t/320)*1.6);
  const squash=bird.hop>.85?1.08:1;
  cx.translate(0,by);cx.scale(bird.face,1);cx.rotate(bird.look);cx.scale(1/squash,squash);
- if(!bird.held&&!sl){cx.strokeStyle='#ff7a00';cx.lineWidth=3.2;cx.lineCap='round';for(const d of [-8,6]){cx.beginPath();cx.moveTo(d,26);cx.lineTo(d,35);cx.lineTo(d+7,37);cx.moveTo(d,35);cx.lineTo(d-3,38);cx.stroke()}}
+ if(!bird.held&&!sl){cx.strokeStyle='#c27a3a';cx.lineWidth=3.2;cx.lineCap='round';for(const d of [-8,6]){cx.beginPath();cx.moveTo(d,26);cx.lineTo(d,35);cx.lineTo(d+7,37);cx.moveTo(d,35);cx.lineTo(d-3,38);cx.stroke()}}
  birdShape(cx,{fl,eyes:sl||bird.blink>0?'closed':(bird.happy>0||save.joy>80?'happy':'open'),mouth:bird.mouth,wear:save.wear,t});
  cx.restore();
  if(sl){cx.fillStyle='#fff';cx.font='900 20px Cairo';cx.fillText('z',x+30,y-78-Math.sin(t/300)*5);cx.font='900 14px Cairo';cx.fillText('z',x+46,y-94-Math.sin(t/300)*5)}
